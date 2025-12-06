@@ -1,0 +1,12 @@
+#Youtube API for transcripts
+youtube-transcript-api 
+
+#Langchain
+langchain-community
+langhchain
+
+faiss-cpu
+
+tiktoken
+
+python-dotenv
