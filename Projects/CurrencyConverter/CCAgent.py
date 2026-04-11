@@ -1,11 +1,12 @@
 import requests
+import os
 import json
 from langchain_core.tools import tool
 from langchain_huggingface import ChatHuggingFace,HuggingFaceEndpoint
 from dotenv import load_dotenv
 from langchain_core.messages import AIMessage,HumanMessage,SystemMessage
 load_dotenv()
-
+from langchain_groq import ChatGroq
 #creating tools
 from langchain_core.tools import InjectedToolArg
 from typing import Annotated
@@ -31,9 +32,10 @@ def convert(base_currency_value:int,conversion_rate:Annotated[float,InjectedTool
 #result=get_conversion_factor.invoke({"base_currency":"USD","target_currency":"INR"})
 
 #tool Binding
-llm=HuggingFaceEndpoint(repo_id="deepseek-ai/DeepSeek-V3.2-Exp",task="text-generation" )
-
-model=ChatHuggingFace(llm=llm)
+model = ChatGroq(
+    model="openai/gpt-oss-120b",
+    api_key=os.environ["GROQ_API_KEY"],
+)
 
 model_with_tools=model.bind_tools([get_conversion_factor,convert])
 
